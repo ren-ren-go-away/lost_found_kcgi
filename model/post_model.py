@@ -194,6 +194,8 @@ def search_by_filter(
             pt.post_type,
             c.category_text,
             p.user_name,
+            p.user_student_id,
+            p.user_contact,
             p.description,
             ca.campus_name,
             b.building_name,
