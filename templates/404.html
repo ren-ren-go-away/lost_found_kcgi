@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Page Not Found</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/404.css') }}"
+    />
+  </head>
+
+  <body>
+    {% include 'header.html' %}
+
+    <main class="error-page">
+      <div class="error-container">
+        <div class="error-code">404</div>
+
+        <div class="error-message">
+          Oops! The page you are looking for does not exist.
+        </div>
+
+        <div class="error-actions">
+          <a href="{{ url_for('home') }}" class="home-btn"> ← Back to Home </a>
+        </div>
+      </div>
+    </main>
+
+    {% include 'footer.html' %}
+  </body>
+</html>

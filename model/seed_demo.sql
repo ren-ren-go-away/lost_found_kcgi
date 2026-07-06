@@ -1,70 +1,71 @@
--- ==========================================
--- Status Seed Data
--- ==========================================
+-- =========================
+-- Post Types
+-- =========================
 
-INSERT INTO Status (status_text) VALUES
+INSERT INTO PostType (post_type) VALUES
 ('Lost'),
 ('Found');
 
--- ==========================================
--- Category Seed Data
--- ==========================================
+-- =========================
+-- Categories
+-- =========================
 
-INSERT INTO Categories (category_text) VALUES
-('Electronics'),
+INSERT INTO Category (category_text) VALUES
 ('Wallet'),
-('Keys'),
-('ID Card'),
-('Bag'),
-('Books'),
-('Stationery'),
-('Clothing'),
-('Umbrella'),
-('Bottle'),
+('Clothes'),
+('Notebook'),
 ('Accessories'),
-('Other');
+('ID Card'),
+('Electronics'),
+('Others');
 
--- ==========================================
--- Campus Seed Data
--- ==========================================
+-- =========================
+-- Campus
+-- =========================
 
 INSERT INTO Campus (campus_name) VALUES
-('Hyakumanben Campus'),
-('Uzumasa Campus');
+('Kyoto Ekimae Campus'),
+('Hyakumanben Campus');
 
--- ==========================================
--- Floor Seed Data
--- ==========================================
+-- =========================
+-- Buildings
+-- =========================
+
+INSERT INTO Building (building_name) VALUES
+('Main Building'),
+('South Building'),
+('North Building');
+
+-- =========================
+-- Floors
+-- =========================
 
 INSERT INTO Floors (floor_name) VALUES
-('Basement'),
-('1st Floor'),
-('2nd Floor'),
-('3rd Floor'),
-('4th Floor');
+('1F'),
+('2F'),
+('3F'),
+('4F'),
+('5F'),
+('Basement');
 
--- ==========================================
--- Room Seed Data
--- ==========================================
+-- =========================
+-- Rooms
+-- =========================
 
 INSERT INTO Rooms (room_name) VALUES
-('Room 1'),
-('Room 2'),
-('Room 3'),
-('Room 4'),
-('Room 5'),
-('Room 6'),
-('Room 7'),
-('Room 8'),
-('Room 9'),
-('Room 10'),
-('Room 11'),
-('Room 12'),
-('Room 13'),
-('Room 14'),
-('Room 15'),
-('Room 16'),
-('Room 17'),
-('Room 18'),
-('Room 19'),
-('Room 20');
+('101'),
+('102'),
+('103'),
+('201'),
+('202'),
+('203'),
+('301'),
+('302'),
+('303'),
+('401'),
+('402'),
+('403'),
+('501'),
+('502'),
+('503'),
+('Library');

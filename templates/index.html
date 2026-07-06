@@ -1,10 +1,185 @@
 <!doctype html>
-<html>
-  <head>
-    <title>Lost & Found</title>
-  </head>
+<html lang="en">
 
-  <body>
-    <h1>Lost & Found Portal</h1>
-  </body>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost & Found Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}" />
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    <main class="home-page">
+        <!-- =========================
+             FILTER SECTION
+        ========================== -->
+
+        <section class="filter-box">
+            <form method="GET" action="{{ url_for('show_home') }}">
+                <div class="filter-grid">
+                    <select name="post_type">
+              <option value="">Post Type</option>
+              {% for t in dropdowns.post_types %}
+              <option value="{{ t.id }}">{{ t.post_type }}</option>
+              {% endfor %}
+            </select>
+
+                    <select name="category">
+              <option value="">Category</option>
+              {% for c in dropdowns.categories %}
+              <option value="{{ c.id }}">{{ c.category_text }}</option>
+              {% endfor %}
+            </select>
+
+                    <select name="campus">
+              <option value="">Campus</option>
+              {% for c in dropdowns.campuses %}
+              <option value="{{ c.id }}">{{ c.campus_name }}</option>
+              {% endfor %}
+            </select>
+
+                    <select name="building">
+              <option value="">Building</option>
+              {% for b in dropdowns.buildings %}
+              <option value="{{ b.id }}">{{ b.building_name }}</option>
+              {% endfor %}
+            </select>
+
+                    <select name="floor">
+              <option value="">Floor</option>
+              {% for f in dropdowns.floors %}
+              <option value="{{ f.id }}">{{ f.floor_name }}</option>
+              {% endfor %}
+            </select>
+
+                    <select name="room">
+              <option value="">Room</option>
+              {% for r in dropdowns.rooms %}
+              <option value="{{ r.id }}">{{ r.room_name }}</option>
+              {% endfor %}
+            </select>
+                </div>
+
+                <div class="filter-btn-wrapper">
+                    <button type="submit">Filter</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- =========================
+             POST LIST
+        ========================== -->
+
+        <section class="post-list">
+            {% for post in posts %}
+
+            <a href="{{ url_for('post_detail_route', post_id=post.id) }}" class="post-card">
+                <!-- HEADER -->
+                <div class="post-header">
+                    <div class="user-info">
+                        <img class="user-avatar" src="{{ url_for('static', filename='images/profile.png') }}" alt="anonymous" />
+
+                        <span> {{ post.user_name }} ({{ post.user_student_id }}) </span>
+                    </div>
+
+                    <div class="post-date">{{ post.created_at }}</div>
+                </div>
+
+                <hr />
+
+                <!-- TYPE + CATEGORY -->
+                <div class="post-meta">
+                    <span class="type">{{ post.post_type }}</span> |
+                    <span class="category">{{ post.category_text }}</span>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="post-location">
+                    {{ post.campus_name }} • {{ post.building_name }} • {{ post.floor_name }} • {{ post.room_name }}
+                </div>
+
+                <!-- CONTACT -->
+                <div class="post-contact">Contact: {{ post.user_contact }}</div>
+
+                <!-- DESCRIPTION -->
+                <div class="post-description">
+                    {% if post.description %} {{ post.description[:120] }}... {% else %} No description provided. {% endif %}
+                </div>
+
+                <!-- IMAGE -->
+                <div class="post-image">
+                    {% if post.image_path %}
+                    <img src="{{ url_for('static', filename=post.image_path) }}" /> {% else %}
+                    <img src="{{ url_for('static', filename='images/no_image.png') }}" /> {% endif %}
+                </div>
+
+                <!-- REPLY BUTTON -->
+                <div class="post-footer">
+                    <span class="reply-btn">Reply →</span>
+                </div>
+            </a>
+
+            {% endfor %}
+        </section>
+
+        <section class="pagination">
+            <!-- =========================
+         PREVIOUS BUTTON
+    ========================== -->
+
+            {% if current_page > 1 %}
+            <a class="page-btn" href="{{ url_for('show_home', page=current_page-1,
+                category=request.args.get('category'),
+                post_type=request.args.get('post_type'),
+                campus=request.args.get('campus'),
+                building=request.args.get('building'),
+                floor=request.args.get('floor'),
+                room=request.args.get('room')
+           ) }}">
+          &lt;
+        </a> {% else %} <span class="page-btn disabled">&lt;</span> {% endif %}
+
+            <!-- =========================
+         PAGE NUMBERS
+    ========================== -->
+
+            {% for i in range(1, total_pages + 1) %} {% if i == current_page %}
+            <span class="page-number active">{{ i }}</span> {% else %}
+            <a class="page-number" href="{{ url_for('show_home', page=i,
+                    category=request.args.get('category'),
+                    post_type=request.args.get('post_type'),
+                    campus=request.args.get('campus'),
+                    building=request.args.get('building'),
+                    floor=request.args.get('floor'),
+                    room=request.args.get('room')
+               ) }}">
+          {{ i }}
+        </a> {% endif %} {% endfor %}
+
+            <!-- =========================
+         NEXT BUTTON
+    ========================== -->
+
+            {% if current_page
+            < total_pages %} <a class="page-btn" href="{{ url_for('show_home', page=current_page+1,
+                category=request.args.get('category'),
+                post_type=request.args.get('post_type'),
+                campus=request.args.get('campus'),
+                building=request.args.get('building'),
+                floor=request.args.get('floor'),
+                room=request.args.get('room')
+           ) }}">
+                &gt;
+                </a>
+                {% else %}
+                <span class="page-btn disabled">&gt;</span> {% endif %}
+        </section>
+    </main>
+    {% include 'footer.html' %}
+</body>
+
 </html>

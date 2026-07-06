@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Comment</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/comment.css') }}"
+    />
+  </head>
+
+  <body>
+    {% include 'header.html' %}
+
+    <main class="comment-page">
+      <div class="comment-card">
+        <h1>Add a Comment</h1>
+
+        <!-- optional context -->
+        <div class="comment-context">Commenting on Post #{{ post.id }}</div>
+
+        <form
+          method="POST"
+          action="{{ url_for('add_comment_route', post_id=post.id) }}"
+        >
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="user_name" maxlength="30" required />
+          </div>
+
+          <div class="form-group">
+            <label>Student ID</label>
+            <input type="text" name="user_student_id" maxlength="20" required />
+          </div>
+
+          <div class="form-group">
+            <label>Contact</label>
+            <textarea name="user_contact" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Comment</label>
+            <textarea name="comment" rows="6" required></textarea>
+          </div>
+
+          <button type="submit" class="comment-btn">Comment</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

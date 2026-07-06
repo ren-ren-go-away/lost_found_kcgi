@@ -3,9 +3,10 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+*.db
 # C extensions
 *.so
-
+web_project_env/
 # Distribution / packaging
 .Python
 build/

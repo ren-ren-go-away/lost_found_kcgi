@@ -1,18 +1,12 @@
 import os
-from database import get_connection
+from model.database import get_db_connection
 
-DATABASE_PATH = "model/lost_found.db"
-SEED_FILE = "model/seed_demo.sql"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SEED_FILE = os.path.join(BASE_DIR, "seed_demo.sql")
 
 
 def seed_database():
-    # Check if database exists
-    if not os.path.exists(DATABASE_PATH):
-        print("Error: Database does not exist.")
-        print("Run init_db.py first.")
-        return
-
-    conn = get_connection()
+    conn = get_db_connection()
 
     with open(SEED_FILE, "r") as file:
         conn.executescript(file.read())

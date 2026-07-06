@@ -1,12 +1,10 @@
 import sqlite3
+import os
 
-DATABASE_NAME = "model/lost_found.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE_NAME = os.path.join(BASE_DIR, "../lost_found.db")
 
-
-def get_connection():
+def get_db_connection():
     conn = sqlite3.connect(DATABASE_NAME)
-
-    # Allows rows to be accessed like dictionaries
     conn.row_factory = sqlite3.Row
-
     return conn

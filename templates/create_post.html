@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Post</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/create_post.css') }}"
+    />
+  </head>
+
+  <body>
+    {% include 'header.html' %}
+
+    <main class="create-post-page">
+      <div class="create-post-card">
+        <h1>Create Lost / Found Post</h1>
+
+        <form
+          method="POST"
+          action="{{ url_for('create_post_route') }}"
+          enctype="multipart/form-data"
+        >
+          <!-- Post Type -->
+
+          <div class="form-group">
+            <label for="post_type">
+              Post Type <span class="required">*</span>
+            </label>
+
+            <select id="post_type" name="post_type" required>
+              <option value="">Select Post Type</option>
+
+              {% for type in dropdowns.post_types %}
+              <option value="{{ type.id }}">{{ type.post_type }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Category -->
+
+          <div class="form-group">
+            <label for="category">
+              Category <span class="required">*</span>
+            </label>
+
+            <select id="category" name="category" required>
+              <option value="">Select Category</option>
+
+              {% for category in dropdowns.categories %}
+              <option value="{{ category.id }}">
+                {{ category.category_text }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Image Preview -->
+
+          <div class="image-preview">
+            <img
+              id="preview-image"
+              src="{{ url_for('static', filename='images/no_image.png') }}"
+              alt="Image Preview"
+            />
+          </div>
+
+          <!-- Image -->
+
+          <div class="form-group">
+            <label for="image"> Item Image </label>
+
+            <input type="file" id="image" name="image" accept="image/*" />
+          </div>
+
+          <!-- Name -->
+
+          <div class="form-group">
+            <label for="user_name">
+              Your Name <span class="required">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="user_name"
+              name="user_name"
+              maxlength="30"
+              required
+            />
+          </div>
+
+          <!-- Student ID -->
+
+          <div class="form-group">
+            <label for="student_id">
+              Student ID <span class="required">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="student_id"
+              name="student_id"
+              maxlength="10"
+              required
+            />
+          </div>
+
+          <!-- Contact -->
+
+          <div class="form-group">
+            <label for="contact">
+              Contact <span class="required">*</span>
+            </label>
+
+            <textarea id="contact" name="contact" rows="3" required></textarea>
+          </div>
+
+          <!-- Campus -->
+
+          <div class="form-group">
+            <label for="campus"> Campus <span class="required">*</span> </label>
+
+            <select id="campus" name="campus" required>
+              <option value="">Select Campus</option>
+
+              {% for campus in dropdowns.campuses %}
+              <option value="{{ campus.id }}">{{ campus.campus_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Building -->
+
+          <div class="form-group">
+            <label for="building">
+              Building <span class="required">*</span>
+            </label>
+
+            <select id="building" name="building" required>
+              <option value="">Select Building</option>
+
+              {% for building in dropdowns.buildings %}
+              <option value="{{ building.id }}">
+                {{ building.building_name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Floor -->
+
+          <div class="form-group">
+            <label for="floor"> Floor <span class="required">*</span> </label>
+
+            <select id="floor" name="floor" required>
+              <option value="">Select Floor</option>
+
+              {% for floor in dropdowns.floors %}
+              <option value="{{ floor.id }}">{{ floor.floor_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Room -->
+
+          <div class="form-group">
+            <label for="room"> Room <span class="required">*</span> </label>
+
+            <select id="room" name="room" required>
+              <option value="">Select Room</option>
+
+              {% for room in dropdowns.rooms %}
+              <option value="{{ room.id }}">{{ room.room_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Submission Location -->
+
+          <div class="form-group">
+            <label for="submission_location">
+              Submission Location <span class="required">*</span>
+            </label>
+
+            <textarea
+              id="submission_location"
+              name="submission_location"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Date -->
+
+          <div class="form-group">
+            <label for="date_occurred">
+              Date <span class="required">*</span>
+            </label>
+
+            <input
+              type="date"
+              id="date_occurred"
+              name="date_occurred"
+              required
+            />
+          </div>
+
+          <!-- Time -->
+
+          <div class="form-group">
+            <label for="time_occurred">
+              Time <span class="required">*</span>
+            </label>
+
+            <input
+              type="time"
+              id="time_occurred"
+              name="time_occurred"
+              required
+            />
+          </div>
+
+          <!-- Description -->
+
+          <div class="form-group">
+            <label for="description"> Description </label>
+
+            <textarea id="description" name="description" rows="6"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Create Post</button>
+        </form>
+      </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/create_post.js') }}"></script>
+  </body>
+</html>

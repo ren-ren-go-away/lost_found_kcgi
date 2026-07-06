@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Details</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/post.css') }}"
+    />
+  </head>
+
+  <body>
+    {% include 'header.html' %}
+
+    <main class="post-page">
+      <div class="post-card">
+        <!-- ======================
+                 Image
+            ======================= -->
+
+        <div class="post-image">
+          {% if post.image_path %}
+          <img
+            src="{{ url_for('static', filename=post.image_path) }}"
+            alt="Item Image"
+          />
+          {% else %}
+          <img
+            src="{{ url_for('static', filename='images/no_image.png') }}"
+            alt="No Image"
+          />
+          {% endif %}
+        </div>
+
+        <!-- ======================
+                 Basic Information
+            ======================= -->
+
+        <section class="info-section">
+          <h2>Basic Information</h2>
+
+          <table>
+            <tr>
+              <th>Post Type</th>
+              <td>{{ post.post_type }}</td>
+            </tr>
+
+            <tr>
+              <th>Category</th>
+              <td>{{ post.category_text }}</td>
+            </tr>
+
+            <tr>
+              <th>Date</th>
+              <td>{{ post.date_occurred }}</td>
+            </tr>
+
+            <tr>
+              <th>Time</th>
+              <td>{{ post.time_occurred }}</td>
+            </tr>
+          </table>
+        </section>
+
+        <!-- ======================
+                 Poster Information
+            ======================= -->
+
+        <section class="info-section">
+          <h2>Poster Information</h2>
+
+          <table>
+            <tr>
+              <th>Name</th>
+              <td>{{ post.user_name }}</td>
+            </tr>
+
+            <tr>
+              <th>Student ID</th>
+              <td>{{ post.user_student_id }}</td>
+            </tr>
+
+            <tr>
+              <th>Contact</th>
+              <td>{{ post.user_contact }}</td>
+            </tr>
+          </table>
+        </section>
+
+        <!-- ======================
+                 Item Location
+            ======================= -->
+
+        <section class="info-section">
+          <h2>Item Location</h2>
+
+          <table>
+            <tr>
+              <th>Campus</th>
+              <td>{{ post.campus_name }}</td>
+            </tr>
+
+            <tr>
+              <th>Building</th>
+              <td>{{ post.building_name }}</td>
+            </tr>
+
+            <tr>
+              <th>Floor</th>
+              <td>{{ post.floor_name }}</td>
+            </tr>
+
+            <tr>
+              <th>Room</th>
+              <td>{{ post.room_name }}</td>
+            </tr>
+
+            <tr>
+              <th>Submission Location</th>
+              <td>{{ post.submission_location }}</td>
+            </tr>
+          </table>
+        </section>
+
+        <!-- ======================
+                 Description
+            ======================= -->
+
+        <section class="info-section">
+          <h2>Description</h2>
+
+          <div class="description-box">
+            {% if post.description %} {{ post.description }} {% else %} No
+            description provided. {% endif %}
+          </div>
+        </section>
+
+        <!-- ======================
+                 Comments Header
+            ======================= -->
+
+        <section class="comments-header">
+          <h2>Comments ({{ comments|length }})</h2>
+
+          <a
+            href="{{ url_for('show_comment_page_route', post_id=post.id) }}"
+            class="comment-button"
+          >
+            + Add Comment
+          </a>
+        </section>
+
+        <!-- ======================
+                 Comments
+            ======================= -->
+
+        {% if comments %} {% for comment in comments %}
+
+        <div class="comment-card">
+          <div class="comment-top">
+            <h3>{{ comment.user_name }}</h3>
+
+            <span> {{ comment.created_at }} </span>
+          </div>
+
+          <p><strong>Student ID:</strong> {{ comment.user_student_id }}</p>
+
+          <p><strong>Contact:</strong> {{ comment.user_contact }}</p>
+
+          <hr />
+
+          <p class="comment-message">{{ comment.message }}</p>
+        </div>
+
+        {% endfor %} {% else %}
+
+        <p class="no-comments">No comments yet.</p>
+
+        {% endif %}
+      </div>
+    </main>
+  </body>
+</html>
