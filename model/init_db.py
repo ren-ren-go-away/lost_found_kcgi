@@ -1,4 +1,4 @@
-from database import get_db_connection
+from model.database import get_db_connection
 
 def init_db():
     conn = get_db_connection()
