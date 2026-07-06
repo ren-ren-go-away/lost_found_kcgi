@@ -1,3 +1,4 @@
-web_project_env/
+*/web_project_env/*
 *.db
 */**/__pychache__
+*/static/uploads/*
