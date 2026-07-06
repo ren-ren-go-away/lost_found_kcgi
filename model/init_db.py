@@ -1,11 +1,16 @@
 from database import get_db_connection
 
-conn = get_db_connection()
+def init_db():
+    conn = get_db_connection()
 
-with open("model/schema.sql", "r") as file:
-    conn.executescript(file.read())
+    with open("model/schema.sql", "r") as file:
+        conn.executescript(file.read())
 
-conn.commit()
-conn.close()
+    conn.commit()
+    conn.close()
 
-print("Database initialized successfully.")
+    print("Database initialized successfully.")
+
+
+if __name__ == "__main__":
+    init_db()

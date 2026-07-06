@@ -9,7 +9,41 @@ from controller.comment_controller import (
     add_comment
 )
 
+# ✅ ADD THESE IMPORTS
+from model.init_db import init_db
+from model.seed_db import seed_database
+from model.database import get_db_connection
+
 app = Flask(__name__)
+
+# DATABASE SETUP
+def setup_database():
+    # 1. ALWAYS create schema first
+    init_db()
+
+    # 2. then check safely
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    try:
+        cur.execute("SELECT 1 FROM Rooms LIMIT 1")
+        exists = cur.fetchone()
+    except Exception:
+        exists = None
+
+    conn.close()
+
+    # 3. seed only if empty
+    if not exists:
+        seed_database()
+
+# Run once at startup
+setup_database()
+
+
+# =========================
+# ROUTES
+# =========================
 
 # HOME PAGE
 @app.route("/", endpoint="show_home")
@@ -40,6 +74,7 @@ def add_comment_route(post_id):
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("404.html"), 404
+
 
 if __name__ == "__main__":
     app.run(debug=True)
